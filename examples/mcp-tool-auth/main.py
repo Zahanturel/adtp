@@ -29,7 +29,7 @@ def adtp(method, path, body=None):
     if API_KEY:
         req.add_header("Authorization", f"Bearer {API_KEY}")
     try:
-        with urllib.request.urlopen(req) as resp:
+            with urllib.request.urlopen(req, timeout=30) as resp:
             return resp.status, json.loads(resp.read())
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read())
