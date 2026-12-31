@@ -51,7 +51,7 @@ by omitting it, because step 8 evaluates every block in the chain. Escalation re
 forging an Ed25519 signature or a SHA-256 collision on `prf`.
 
 **False for RESTATE.** `CapabilityLeq`
-([`internal/credential/capability_leq.go:20`](internal/credential/capability_leq.go#L20)) is
+(`internal/credential/capability_leq.go:20`, removed in v0.2.0) is
 115 lines of type-switched semantic comparison and is trusted computing base — precisely the
 class of thing the claim says is absent. The file's own doc comment says so. `att_seal` does
 not rescue it: the seal signer is the hop issuer, so it defends against serialization
